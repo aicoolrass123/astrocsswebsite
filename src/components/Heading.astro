@@ -1,0 +1,285 @@
+---
+export interface Props {
+  pathname?: string;
+}
+
+const { pathname = "/" } = Astro.props;
+const isHome = pathname === "/";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "About us", href: "/about-us" },
+  { label: "What we do", href: "/area-of-practice" },
+  { label: "Our team", href: "/our-team" },
+  { label: "Our fees", href: "/our-fee" },
+  { label: "Contact", href: "/contact" },
+];
+---
+
+<header id="site-header" data-scrolled="false" class="fixed inset-x-0 top-0 z-50 font-sans">
+  <!-- Standing information strip (hidden on homepage where Edition carries it) -->
+  <div
+    id="header-strip"
+    class:list={[
+      "overflow-hidden bg-ink transition-all duration-500 max-h-16 opacity-100",
+      isHome ? "hidden" : "hidden md:block",
+    ]}
+  >
+    <div class="mx-auto flex max-w-content items-center justify-between gap-8 px-5 py-2.5 md:px-8">
+      <ul class="flex items-center gap-6 text-[10.5px] uppercase tracking-caps text-parchment/60">
+        <li>12 Church Street, London E15 3HX</li>
+        <li class="hidden lg:block">Mon–Fri 9:30–18:30 · Sat by appointment</li>
+        <li class="hidden xl:block">SRA-regulated practice</li>
+      </ul>
+      <p class="text-[10.5px] uppercase tracking-caps text-parchment/60">
+        Immigration · Family · Crime · Housing · Employment · Litigation
+      </p>
+    </div>
+  </div>
+
+  <!-- Masthead bar -->
+  <div id="header-bar" class="border-b border-parchment/12 bg-transparent transition-colors duration-500">
+    <div
+      id="header-inner"
+      class="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-4 transition-all duration-500 md:gap-6 md:px-8 md:py-5"
+    >
+      <a href="/" class="min-w-0 leading-none" aria-label="Church Street Solicitors — home">
+        <span
+          id="header-brand"
+          class="font-display block overflow-hidden text-ellipsis whitespace-nowrap text-[18px] leading-[0.95] tracking-display text-parchment transition-all duration-500 md:text-[30px]"
+        >
+          Church Street <span class="block md:inline">Solicitors</span>
+        </span>
+        <span
+          class="header-meta mt-1 hidden text-[9.5px] uppercase tracking-folio text-parchment/65 transition-colors duration-500 sm:block"
+        >
+          Stratford, London E15 · Established 2015
+        </span>
+      </a>
+
+      <nav aria-label="Primary" class="hidden items-center lg:flex">
+        <ul class="flex items-center">
+          {
+            links.map((l) => {
+              const current =
+                l.href === "/" ? pathname === "/" : pathname.startsWith(l.href);
+              return (
+                <li class="header-sep border-l border-parchment/15 pl-4 ml-4 first:ml-0 first:border-l-0 first:pl-0">
+                  <a
+                    href={l.href}
+                    aria-current={current ? "page" : undefined}
+                    data-current={current ? "true" : "false"}
+                    class:list={[
+                      "header-nav-link nav-link text-[10.5px] font-semibold uppercase tracking-caps transition-colors hover:text-parchment",
+                      current ? "text-claret" : "text-parchment/65",
+                    ]}
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-3">
+        <a
+          id="header-phone"
+          href="tel:02082210233"
+          class="hidden font-display text-[16px] tracking-display text-parchment transition-colors hover:text-claret-bright xl:block"
+        >
+          020 8221 0233
+        </a>
+        <a
+          href="/contact"
+          class="hidden bg-claret px-5 py-3 text-[10.5px] font-semibold uppercase tracking-caps text-parchment transition hover:bg-ink sm:inline-block"
+        >
+          Book an appointment
+        </a>
+        <a
+          href="tel:02082210233"
+          class="whitespace-nowrap bg-claret px-4 py-3 text-[11px] font-semibold uppercase tracking-caps text-parchment sm:hidden"
+        >
+          Call now
+        </a>
+        <button
+          id="menu-opener"
+          type="button"
+          class="flex h-11 w-11 items-center justify-center border border-parchment/30 text-parchment transition-colors lg:hidden"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" class="pointer-events-none fixed inset-0 z-[60] lg:hidden" aria-hidden="true">
+    <div
+      id="drawer-backdrop"
+      class="absolute inset-0 bg-ink/70 opacity-0 backdrop-blur-sm transition-opacity duration-300"
+    ></div>
+    <nav
+      id="drawer-panel"
+      aria-label="Mobile"
+      class="absolute right-0 top-0 flex h-full w-[86%] max-w-sm translate-x-full flex-col border-l border-ink/10 bg-parchment transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+    >
+      <div class="flex items-center justify-between border-b border-ink/10 px-5 py-4">
+        <p class="text-[10.5px] font-semibold uppercase tracking-folio text-slatebody">
+          Church Street Solicitors
+        </p>
+        <button
+          id="menu-closer"
+          type="button"
+          class="flex h-11 w-11 items-center justify-center bg-ink text-parchment"
+          aria-label="Close menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+          </svg>
+        </button>
+      </div>
+
+      <ul class="flex flex-col px-5">
+        {
+          links.map((l, i) => (
+            <li>
+              <a
+                href={l.href}
+                class="drawer-link flex items-baseline justify-between border-b border-ink/10 py-4"
+              >
+                <span class="font-display text-[26px] leading-none tracking-display text-ink">
+                  {l.label}
+                </span>
+                <span class="tnum text-[10.5px] uppercase tracking-folio text-claret">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="dark-ground mt-auto bg-ink px-5 py-6 text-parchment">
+        <p class="text-[11px] uppercase tracking-caps text-parchment/55">
+          Monday–Friday 9:30–18:30 · Saturday by appointment
+        </p>
+        <a
+          href="tel:02082210233"
+          class="font-display mt-3 block text-[28px] leading-none tracking-display"
+        >
+          020 8221 0233
+        </a>
+        <p class="mt-3 text-[13px] leading-relaxed text-parchment/60">
+          12 Church Street, Stratford, London E15 3HX
+        </p>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const strip = document.getElementById("header-strip");
+  const bar = document.getElementById("header-bar");
+  const inner = document.getElementById("header-inner");
+  const brand = document.getElementById("header-brand");
+  const phone = document.getElementById("header-phone");
+  const opener = document.getElementById("menu-opener");
+  const closer = document.getElementById("menu-closer");
+  const drawer = document.getElementById("mobile-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  const panel = document.getElementById("drawer-panel");
+  const metas = document.querySelectorAll(".header-meta");
+  const seps = document.querySelectorAll(".header-sep");
+  const navLinks = document.querySelectorAll(".header-nav-link");
+
+  const applyScroll = () => {
+    const scrolled = window.scrollY > 56;
+    strip?.classList.toggle("max-h-0", scrolled);
+    strip?.classList.toggle("opacity-0", scrolled);
+    strip?.classList.toggle("max-h-16", !scrolled);
+    strip?.classList.toggle("opacity-100", !scrolled);
+
+    bar?.classList.toggle("border-ink/10", scrolled);
+    bar?.classList.toggle("bg-parchment/95", scrolled);
+    bar?.classList.toggle("backdrop-blur-md", scrolled);
+    bar?.classList.toggle("border-parchment/12", !scrolled);
+    bar?.classList.toggle("bg-transparent", !scrolled);
+
+    inner?.classList.toggle("py-3", scrolled);
+    inner?.classList.toggle("py-4", !scrolled);
+    inner?.classList.toggle("md:py-5", !scrolled);
+
+    brand?.classList.toggle("text-ink", scrolled);
+    brand?.classList.toggle("text-parchment", !scrolled);
+    brand?.classList.toggle("md:text-[20px]", scrolled);
+    brand?.classList.toggle("md:text-[30px]", !scrolled);
+
+    phone?.classList.toggle("text-ink", scrolled);
+    phone?.classList.toggle("text-parchment", !scrolled);
+    phone?.classList.toggle("hover:text-claret", scrolled);
+    phone?.classList.toggle("hover:text-claret-bright", !scrolled);
+
+    opener?.classList.toggle("border-ink/20", scrolled);
+    opener?.classList.toggle("text-ink", scrolled);
+    opener?.classList.toggle("border-parchment/30", !scrolled);
+    opener?.classList.toggle("text-parchment", !scrolled);
+
+    metas.forEach((el) => {
+      el.classList.toggle("text-ink/60", scrolled);
+      el.classList.toggle("text-parchment/65", !scrolled);
+    });
+    seps.forEach((el) => {
+      el.classList.toggle("border-ink/15", scrolled);
+      el.classList.toggle("border-parchment/15", !scrolled);
+    });
+    navLinks.forEach((el) => {
+      const isCurrent = el.getAttribute("data-current") === "true";
+      if (!isCurrent) {
+        el.classList.toggle("text-ink/60", scrolled);
+        el.classList.toggle("text-parchment/65", !scrolled);
+      }
+      el.classList.toggle("hover:text-ink", scrolled);
+      el.classList.toggle("hover:text-parchment", !scrolled);
+    });
+  };
+
+  applyScroll();
+  window.addEventListener("scroll", applyScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    if (!drawer || !backdrop || !panel || !opener) return;
+    drawer.classList.toggle("pointer-events-auto", open);
+    drawer.classList.toggle("pointer-events-none", !open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    backdrop.classList.toggle("opacity-100", open);
+    backdrop.classList.toggle("opacity-0", !open);
+    panel.classList.toggle("translate-x-0", open);
+    panel.classList.toggle("translate-x-full", !open);
+    opener.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      closer?.focus();
+    } else {
+      opener.focus();
+    }
+  };
+
+  opener?.addEventListener("click", () => setOpen(true));
+  closer?.addEventListener("click", () => setOpen(false));
+  backdrop?.addEventListener("click", () => setOpen(false));
+  document.querySelectorAll(".drawer-link").forEach((a) => {
+    a.addEventListener("click", () => setOpen(false));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer?.getAttribute("aria-hidden") === "false") {
+      setOpen(false);
+    }
+  });
+</script>
