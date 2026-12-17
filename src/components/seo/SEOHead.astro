@@ -1,0 +1,108 @@
+---
+import { SITE_CONFIG, buildCanonicalUrl } from "@/lib/seo";
+
+export interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  canonicalPath?: string;
+  keywords?: string[];
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = SITE_CONFIG.defaultImage,
+  ogImageAlt = SITE_CONFIG.defaultImageAlt,
+  ogType = "website",
+  noindex = false,
+  canonicalPath = Astro.url.pathname,
+  keywords = [],
+} = Astro.props;
+
+const canonicalURL = buildCanonicalUrl(canonicalPath, Astro.site);
+const baseUrl = Astro.site
+  ? Astro.site.toString().replace(/\/$/, "")
+  : SITE_CONFIG.url;
+const absoluteOgImage = ogImage.startsWith("http")
+  ? ogImage
+  : `${baseUrl}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`;
+const robotsContent = noindex
+  ? "noindex, follow"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content={SITE_CONFIG.themeColor} />
+
+<title>{title}</title>
+<meta name="description" content={description} />
+{keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
+<meta name="robots" content={robotsContent} />
+<meta name="googlebot" content={robotsContent} />
+<meta name="author" content={SITE_CONFIG.legalName} />
+<meta name="geo.region" content="GB-LND" />
+<meta name="geo.placename" content="Stratford, London" />
+<meta
+  name="geo.position"
+  content={`${SITE_CONFIG.geo.latitude};${SITE_CONFIG.geo.longitude}`}
+/>
+<meta
+  name="ICBM"
+  content={`${SITE_CONFIG.geo.latitude}, ${SITE_CONFIG.geo.longitude}`}
+/>
+
+<link rel="canonical" href={canonicalURL} />
+<link rel="alternate" hreflang="en-GB" href={canonicalURL} />
+<link rel="alternate" hreflang="x-default" href={canonicalURL} />
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<!-- Preload primary local fonts for fast LCP and zero layout shift -->
+<link
+  rel="preload"
+  href="/fonts/bodoni-moda-normal.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/spectral-400.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link
+  rel="preload"
+  href="/fonts/hanken-grotesk.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+
+<!-- Open Graph -->
+<meta property="og:site_name" content={SITE_CONFIG.name} />
+<meta property="og:locale" content={SITE_CONFIG.locale} />
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:image" content={absoluteOgImage} />
+<meta property="og:image:alt" content={ogImageAlt} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={absoluteOgImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />

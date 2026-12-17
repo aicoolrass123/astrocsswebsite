@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Edition from "@/components/Edition.jsx";
+import StopPress from "@/components/StopPress.jsx";
+---
+
+<BaseLayout
+  title="Church Street Solicitors | Stratford, East London"
+  description="Church Street Solicitors Ltd — trusted Stratford solicitors since 2015. Immigration, Family, Crime, Housing, Employment and Civil Litigation. Fixed fees, honest advice."
+  ogDescription="Immigration, family, crime, housing, employment and civil litigation. Fixed fees agreed in writing, senior-led matters, and advice in plain English."
+  ogImage="/plates/lead.jpg"
+  ogImageAlt="Church Street Solicitors — Stratford, East London legal practice"
+  keywords={[
+    "Stratford solicitors",
+    "East London solicitors",
+    "immigration solicitors Stratford",
+    "family law solicitors London E15",
+    "criminal defence solicitors Stratford",
+    "fixed fee solicitors London",
+    "Church Street Solicitors",
+  ]}
+>
+  <main id="main-content" class="relative bg-parchment">
+    <Edition client:load />
+    <StopPress client:visible />
+  </main>
+</BaseLayout>

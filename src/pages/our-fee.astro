@@ -1,0 +1,37 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/seo";
+import OurFeeView from "@/components/pages/OurFeeView.jsx";
+
+const feeSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Our Fees — Church Street Solicitors",
+  url: `${SITE_CONFIG.url}/our-fee`,
+  description:
+    "Transparent fixed-fee legal services and hourly rates at Church Street Solicitors, Stratford. Fees agreed in writing before work begins.",
+  publisher: {
+    "@id": `${SITE_CONFIG.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title="Our fees | Church Street Solicitors, Stratford"
+  description="Transparent fixed fees and hourly rates at Church Street Solicitors, Stratford. Immigration, family, crime, housing, employment and civil litigation fees agreed in writing."
+  ogImage="/plates/office.jpg"
+  ogImageAlt="Transparent legal fees at Church Street Solicitors, Stratford"
+  keywords={[
+    "fixed fee solicitors Stratford",
+    "immigration solicitor fees London",
+    "legal fees East London",
+    "transparent solicitor costs E15",
+  ]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Our fees", path: "/our-fee" },
+  ]}
+  schemas={[feeSchema]}
+>
+  <OurFeeView client:visible />
+</BaseLayout>

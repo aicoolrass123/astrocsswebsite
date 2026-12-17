@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/seo";
+import ContactView from "@/components/pages/ContactView.jsx";
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Church Street Solicitors",
+  url: `${SITE_CONFIG.url}/contact`,
+  mainEntity: {
+    "@id": `${SITE_CONFIG.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title="Contact us | Church Street Solicitors, Stratford"
+  description="Contact Church Street Solicitors: 12 Church Street, Stratford, London E15 3HX. Telephone 020 8221 0233, email admin@churchstreetsolicitors.com, or request a callback online."
+  ogImage="/plates/office.jpg"
+  ogImageAlt="12 Church Street, Stratford, London E15 3HX — Church Street Solicitors"
+  keywords={[
+    "contact Church Street Solicitors",
+    "solicitors 12 Church Street Stratford",
+    "book solicitor appointment London E15",
+    "Stratford solicitors phone number",
+  ]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Contact", path: "/contact" },
+  ]}
+  schemas={[contactSchema]}
+>
+  <ContactView client:visible />
+</BaseLayout>

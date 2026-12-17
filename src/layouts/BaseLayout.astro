@@ -1,0 +1,94 @@
+---
+import "@/styles/globals.css";
+import SEOHead from "@/components/seo/SEOHead.astro";
+import JsonLd from "@/components/seo/JsonLd.astro";
+import Heading from "@/components/Heading.jsx";
+import Footer from "@/components/Footer.jsx";
+import Copyright from "@/components/Copyright.jsx";
+import {
+  SITE_CONFIG,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  buildBreadcrumbSchema,
+  type BreadcrumbItem,
+} from "@/lib/seo";
+
+export interface Props {
+  title: string;
+  description: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  noindex?: boolean;
+  canonicalPath?: string;
+  keywords?: string[];
+  breadcrumbs?: BreadcrumbItem[];
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  ogTitle,
+  ogDescription,
+  ogImage,
+  ogImageAlt,
+  ogType = "website",
+  noindex = false,
+  canonicalPath,
+  keywords = [],
+  breadcrumbs = [],
+  schemas = [],
+} = Astro.props;
+
+const siteUrl = Astro.site
+  ? Astro.site.toString().replace(/\/$/, "")
+  : SITE_CONFIG.url;
+
+const allSchemas: Record<string, unknown>[] = [
+  buildOrganizationSchema(siteUrl),
+  buildWebSiteSchema(siteUrl),
+  ...(breadcrumbs.length > 0
+    ? [buildBreadcrumbSchema(breadcrumbs, siteUrl)]
+    : []),
+  ...schemas,
+];
+---
+
+<!doctype html>
+<html lang={SITE_CONFIG.language}>
+  <head>
+    <SEOHead
+      title={title}
+      description={description}
+      ogTitle={ogTitle}
+      ogDescription={ogDescription}
+      ogImage={ogImage}
+      ogImageAlt={ogImageAlt}
+      ogType={ogType}
+      noindex={noindex}
+      canonicalPath={canonicalPath}
+      keywords={keywords}
+    />
+    <JsonLd schema={allSchemas} />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body
+    class="font-body relative bg-parchment text-slatebody antialiased"
+  >
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-claret focus:px-4 focus:py-3 focus:text-[11px] focus:font-semibold focus:uppercase focus:tracking-caps focus:text-parchment"
+    >
+      Skip to content
+    </a>
+    <Heading client:load pathname={Astro.url.pathname} />
+    <slot />
+    <Footer />
+    <Copyright />
+  </body>
+</html>

@@ -1,0 +1,116 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { matterProofs, practiceAreas } from "@/data/Data";
+import { SITE_CONFIG } from "@/lib/seo";
+import Area4 from "@/components/Area4.jsx";
+import InsideFoot from "@/components/InsideFoot.jsx";
+import InsideHead from "@/components/InsideHead.jsx";
+import Reveal from "@/components/Reveal.jsx";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Legal Services",
+  provider: {
+    "@id": `${SITE_CONFIG.url}/#organization`,
+  },
+  areaServed: SITE_CONFIG.areaServed.map((name) => ({
+    "@type": "Place",
+    name,
+  })),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Practice Areas",
+    itemListElement: practiceAreas.map((area) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: area.title,
+        description: area.description || area.summary || area.title,
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="What we do | Church Street Solicitors, Stratford"
+  description="Immigration, family, criminal defence, housing, employment and civil litigation — the six disciplines handled at Church Street Solicitors, Stratford. Senior-led matters, fees agreed in writing."
+  ogImage="/plates/office.jpg"
+  ogImageAlt="Church Street Solicitors — six practice areas in Stratford, East London"
+  keywords={[
+    "UK immigration solicitors Stratford",
+    "family law East London",
+    "criminal defence Stratford",
+    "housing solicitors London E15",
+    "employment law solicitors Stratford",
+    "civil litigation East London",
+  ]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "What we do", path: "/area-of-practice" },
+  ]}
+  schemas={[serviceSchema]}
+>
+  <main id="main-content" class="bg-parchment">
+    <InsideHead
+      runningHead="What we do"
+      aside="12 Church Street · Stratford, East London"
+      folio="Folio · Practice"
+      title="How can we help you"
+      lead="Six disciplines under one roof — immigration, family, crime, housing, employment and civil litigation. Every matter is run by the solicitor who has conduct of it, at a fee agreed in writing before work begins."
+    />
+    <Area4 />
+
+    <section aria-label="How a matter runs" class="bg-paper py-16 md:py-24">
+      <div class="mx-auto max-w-content px-5 md:px-8">
+        <Reveal client:visible>
+          <div class="rule-double" aria-hidden="true"></div>
+          <div
+            class="mt-3 flex items-baseline justify-between gap-6 text-[10px] uppercase tracking-folio text-slatebody"
+          >
+            <span>How a matter runs</span>
+            <span>Three standing commitments</span>
+          </div>
+
+          <div class="mt-10 grid gap-12 md:mt-12 md:grid-cols-12 md:gap-0">
+            <div class="md:col-span-7 md:pr-14">
+              <h2
+                class="balance font-display text-[clamp(1.9rem,3.4vw,2.9rem)] font-medium leading-[1.03] tracking-display text-ink"
+              >
+                The fee, the plan and the name come before the work
+              </h2>
+              <p
+                class="mt-5 max-w-[36rem] text-[16px] leading-[1.7] text-slatebody"
+              >
+                Whichever of the six your matter sits in, nothing begins until
+                you know who is handling it and what it will cost — no hidden
+                extras, and no passing the file down the corridor.
+              </p>
+            </div>
+
+            <dl class="md:col-span-5 md:border-l md:border-ink/12 md:pl-12">
+              {
+                matterProofs.map((proof) => (
+                  <div class="border-t border-ink/12 py-5 last:border-b">
+                    <dt class="font-display text-[clamp(1.3rem,1.9vw,1.7rem)] font-medium leading-[1.1] tracking-display text-ink">
+                      {proof.label}
+                    </dt>
+                    <dd class="mt-2.5 text-[15px] leading-[1.72] text-slatebody">
+                      {proof.text}
+                    </dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+
+    <InsideFoot
+      kicker="What we do · Church Street Solicitors"
+      note="Six disciplines · Immigration first"
+    />
+  </main>
+</BaseLayout>

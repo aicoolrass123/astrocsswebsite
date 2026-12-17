@@ -1,0 +1,17 @@
+{
+  "name": "Church Street Solicitors",
+  "short_name": "Church Street",
+  "description": "Trusted Stratford, East London solicitors since 2015. Immigration, Family, Crime, Housing, Employment and Civil Litigation.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F1",
+  "theme_color": "#0B1120",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

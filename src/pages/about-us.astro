@@ -1,0 +1,35 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/seo";
+import AboutUsView from "@/components/pages/AboutUsView.jsx";
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: "About Church Street Solicitors",
+  url: `${SITE_CONFIG.url}/about-us`,
+  mainEntity: {
+    "@id": `${SITE_CONFIG.url}/#organization`,
+  },
+};
+---
+
+<BaseLayout
+  title="About us | Church Street Solicitors, Stratford"
+  description="Church Street Solicitors Ltd — established in Stratford, East London since 2015. SRA-regulated practice offering honest advice, fixed fees, and transparent complaints handling."
+  ogImage="/plates/about-team.jpg"
+  ogImageAlt="Church Street Solicitors — Stratford, East London"
+  keywords={[
+    "about Church Street Solicitors",
+    "SRA regulated solicitors Stratford",
+    "Stratford law firm since 2015",
+    "London E15 solicitors",
+  ]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "About us", path: "/about-us" },
+  ]}
+  schemas={[aboutSchema]}
+>
+  <AboutUsView client:visible />
+</BaseLayout>

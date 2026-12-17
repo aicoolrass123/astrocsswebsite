@@ -1,0 +1,115 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SITE_CONFIG } from "@/lib/seo";
+import InsideFoot from "@/components/InsideFoot.jsx";
+import InsideHead from "@/components/InsideHead.jsx";
+import Reveal from "@/components/Reveal.jsx";
+import SectionHead from "@/components/SectionHead.jsx";
+import TeamCard from "@/components/TeamCard.jsx";
+
+const team = [
+  {
+    name: "David Akin-Samuels",
+    knownAs: "DAS",
+    quals: "LL.B (Hons); Pg.Dip.(Law); MA; PhD.",
+    role: "Director",
+    areas: "Immigration, family, crime, housing and civil litigation.",
+    plate: "/plates/team-david-akin-samuels.jpg",
+  },
+  {
+    name: "Oghenekevwe Omoniruvbe",
+    knownAs: "Kevwe",
+    quals: "BSc. (Hons); MILR; Pg.Dip.(Law); MA",
+    role: "Director",
+    areas: "Immigration, crime, housing and employment.",
+    plate: "/plates/team-kevwe-omoniruvbe.jpg",
+  },
+  {
+    name: "Ted Solomon Airuhoyo",
+    knownAs: "PAS",
+    quals: "LL.B (Hons); Pg. Dip. (Law); FCILEx. (Law)",
+    role: "Solicitor",
+    plate: "/plates/team-solomon-airhuoyo-obazee.jpg",
+  },
+  {
+    name: "Lawrence Ayeni",
+    knownAs: "Ollie",
+    quals: "LL.B (Hons); Pg.Dip.(Law)",
+    role: "Solicitor",
+    plate: "/plates/team-lawrence-ayeni.jpg",
+  },
+  {
+    name: "John M. Ngunza",
+    knownAs: "John",
+    quals: "LL.B (Hons); ACIlex; AfiCB; PM.Dip",
+    role: "Caseworker",
+    plate: "/plates/team-john-maurice-ngunza.jpg",
+  },
+];
+
+const teamSchemas = team.map((member) => ({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: member.name,
+  jobTitle: member.role,
+  description: member.areas
+    ? `${member.role} (${member.quals}). Practice areas: ${member.areas}`
+    : `${member.role} (${member.quals}).`,
+  image: `${SITE_CONFIG.url}${member.plate}`,
+  worksFor: {
+    "@id": `${SITE_CONFIG.url}/#organization`,
+  },
+}));
+---
+
+<BaseLayout
+  title="Our team | Church Street Solicitors, Stratford"
+  description="Meet the team at Church Street Solicitors, Stratford: David Akin-Samuels, Oghenekevwe Omoniruvbe, Ted Solomon Airuhoyo, Lawrence Ayeni and John M. Ngunza."
+  ogImage="/plates/about-team.jpg"
+  ogImageAlt="The solicitors and team at Church Street Solicitors, Stratford"
+  keywords={[
+    "Church Street Solicitors team",
+    "David Akin-Samuels solicitor",
+    "Oghenekevwe Omoniruvbe solicitor",
+    "Stratford solicitors team",
+  ]}
+  breadcrumbs={[
+    { name: "Home", path: "/" },
+    { name: "Our team", path: "/our-team" },
+  ]}
+  schemas={teamSchemas}
+>
+  <main id="main-content" class="bg-parchment">
+    <InsideHead
+      runningHead="Our team"
+      aside="12 Church Street · Stratford, East London"
+      folio="Folio · Team"
+      title="The people on your side"
+      lead="Five practitioners at one Stratford office, and a named solicitor with conduct of every matter. The person handling your case is the person you speak to."
+    />
+
+    <section aria-label="The team" class="bg-parchment py-16 md:py-24">
+      <div class="mx-auto max-w-content px-5 md:px-8">
+        <Reveal client:visible>
+          <SectionHead
+            runningHead="The team"
+            aside="Five practitioners · One office"
+            title="You will know who is handling your case"
+            lead="Everything the firm does happens at 12 Church Street. From the first meeting to the last, your matter is run by the solicitor with conduct of it."
+          />
+
+          <div
+            class="mt-12 grid gap-x-10 gap-y-14 md:mt-14 md:grid-cols-2 md:gap-x-12"
+          >
+            {team.map((member, i) => <TeamCard index={i} {...member} />)}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+
+    <InsideFoot
+      kicker="Our team · Church Street Solicitors"
+      note="Five practitioners · One office"
+    />
+  </main>
+</BaseLayout>
